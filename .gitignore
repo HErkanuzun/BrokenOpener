@@ -1,0 +1,8 @@
+bin/
+obj/
+*.exe
+*.pdb
+.vs/
+dist/
+# scripts/get-7zip.ps1 indirir
+7zip/
