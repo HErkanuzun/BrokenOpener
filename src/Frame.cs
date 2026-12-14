@@ -25,6 +25,7 @@ namespace BrokenOpener
         /// <summary>Pencere tanıtıcısı oluşunca çağrılır: yeni çerçeve hesabı hemen uygulansın.</summary>
         public static void Apply(Form f)
         {
+            if (!f.TopLevel) return;
             Theme.DarkTitle(f);
             SetWindowPos(f.Handle, IntPtr.Zero, 0, 0, 0, 0, 0x0027);   // NOSIZE | NOMOVE | NOZORDER | FRAMECHANGED
         }
@@ -38,7 +39,7 @@ namespace BrokenOpener
         /// </summary>
         public static int FixHeight(Form f, int width, int height)
         {
-            if (!f.Visible || !f.IsHandleCreated) return height;
+            if (!f.TopLevel || !f.Visible || !f.IsHandleCreated) return height;
             int extra = GetSystemMetrics(4) + GetSystemMetrics(33) + GetSystemMetrics(92);      // CYCAPTION + CYFRAME + PADDEDBORDER
             var r = f.RestoreBounds;
             return width == r.Width && height == r.Height + extra ? r.Height : height;
@@ -47,6 +48,15 @@ namespace BrokenOpener
         /// <summary>Formun WndProc'undan çağrılır. İşlediyse true.</summary>
         public static bool Handle(Form f, ref Message m, int captionH)
         {
+            if (!f.TopLevel)
+            {
+                // Broken Hub'ın içinde: çerçeve Hub'ındır. Başlık şeridi fareyi ona bırakır, pencere oradan da sürüklenir
+                if (m.Msg != WM_NCHITTEST) return false;
+                long at = m.LParam.ToInt64();
+                if (f.PointToClient(new Point((short)(at & 0xFFFF), (short)((at >> 16) & 0xFFFF))).Y >= captionH) return false;
+                m.Result = (IntPtr)(-1);    // HTTRANSPARENT
+                return true;
+            }
             if (m.Msg == WM_NCCALCSIZE && m.WParam != IntPtr.Zero)
             {
                 var p = (NCCALCSIZE_PARAMS)Marshal.PtrToStructure(m.LParam, typeof(NCCALCSIZE_PARAMS));

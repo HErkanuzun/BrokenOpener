@@ -18,7 +18,7 @@ namespace BrokenOpener
         protected override void WndProc(ref Message m)
         {
             if (m.Msg == WM_DEVICECHANGE) syncAt = Environment.TickCount + 600;      // Explorer'dan disk çıkarıldı / takıldı
-            if (!Frame.Handle(this, ref m, titleBar.Height + header.Height)) base.WndProc(ref m);
+            if (!Frame.Handle(this, ref m, (TopLevel ? titleBar.Height : 0) + header.Height)) base.WndProc(ref m);
         }
         protected override void SetBoundsCore(int x, int y, int w, int h, BoundsSpecified s) { base.SetBoundsCore(x, y, w, Frame.FixHeight(this, w, h), s); }
         public void PaintSurface(Graphics g, Rectangle r) { Glass.Backdrop(g, ClientSize, Point.Empty, r); }
@@ -66,6 +66,7 @@ namespace BrokenOpener
             Controls.Add(header);
             titleBar.ShowTitle = false;
             titleBar.Dock = DockStyle.Top;
+            titleBar.Visible = !Plugin.Hosted;
             Controls.Add(titleBar);
 
             BuildUi();
@@ -102,10 +103,13 @@ namespace BrokenOpener
             }
             opener.CancelAll();
             // 7z kapansın, yarım klasör silinsin: disk yoğunsa sürebilir, pencere beklerken görünmesin (--exit en çok 30 sn bekler)
-            if (opener.Current != null) Opacity = 0;
+            if (opener.Current != null && TopLevel) Opacity = 0;
             for (int i = 0; i < 200 && opener.Current != null; i++) { Application.DoEvents(); Thread.Sleep(100); }
-            var r = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
-            cfg.Window = r.X + "," + r.Y + "," + r.Width + "," + r.Height + "," + (WindowState == FormWindowState.Maximized ? "1" : "0");
+            if (TopLevel)
+            {
+                var r = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
+                cfg.Window = r.X + "," + r.Y + "," + r.Width + "," + r.Height + "," + (WindowState == FormWindowState.Maximized ? "1" : "0");
+            }
             cfg.Save();
             base.OnFormClosing(e);
         }
@@ -124,7 +128,7 @@ namespace BrokenOpener
             forced = true;
             opener.CancelAll();
             var open = new List<Form>();
-            foreach (Form f in Application.OpenForms) if (f != this) open.Add(f);
+            foreach (Form f in Application.OpenForms) if (f != this && f.GetType().Assembly == GetType().Assembly) open.Add(f);      // Broken Hub'ın pencerelerine dokunma
             foreach (var f in open) { f.DialogResult = DialogResult.Cancel; if (!f.Modal) f.Close(); }
             // Açık soru penceresi önce kapansın (BeginInvoke yetmez: aynı mesajda çalışır, pencere kapanmadan buraya girilir)
             var later = new System.Windows.Forms.Timer();
@@ -133,8 +137,19 @@ namespace BrokenOpener
             later.Start();
         }
 
+        // ------------------------------------------------------------------ Broken Hub'ın içinde (Plugin.cs)
+        public void HostActivated() { syncAt = Environment.TickCount + 300; }
+
+        public void HostLang(string code)
+        {
+            if (L.Lang == code) return;
+            L.Set(code);
+            RebuildUi();
+        }
+
         public void BringToFront2()
         {
+            if (!TopLevel) { Plugin.ShowPage(); TakeInbox(); return; }
             if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
             Show();
             Activate();
@@ -149,6 +164,7 @@ namespace BrokenOpener
 
         void InitialSize()
         {
+            if (Plugin.Hosted) return;
             var wa = Screen.FromPoint(Cursor.Position).WorkingArea;
             var frame = SizeFromClientSize(Size.Empty);
             MinimumSize = SizeFromClientSize(new Size(P(620), P(480)));
@@ -238,7 +254,7 @@ namespace BrokenOpener
             header.Font = Font;
             header.ClearActions();
             header.AddAction(btnAbout, P(90));
-            header.AddAction(segLang, P(96));
+            if (!Plugin.Hosted) header.AddAction(segLang, P(96));      // Hub'ın içinde dili Hub belirler
             header.Invalidate();
 
             zone = Add(new DropZone(Font));
@@ -407,7 +423,7 @@ namespace BrokenOpener
             string r = null;
             Invoke((MethodInvoker)delegate
             {
-                WinShell.Flash(Handle);
+                WinShell.Flash(Plugin.Window(this));
                 using (var d = new PasswordDialog(file, wrong)) if (d.ShowDialog(this) == DialogResult.OK) r = d.Value;
             });
             return r;
@@ -424,7 +440,7 @@ namespace BrokenOpener
             return r;
         }
 
-        public void Add(Item it) { Ui(delegate { AddItem(it); if (Form.ActiveForm == null) WinShell.Flash(Handle); }); }
+        public void Add(Item it) { Ui(delegate { AddItem(it); if (Form.ActiveForm == null) WinShell.Flash(Plugin.Window(this)); }); }
         public void Changed() { Ui(delegate { ShowJob(); bool grow = false; foreach (var c in cards) { c.Sync(); grow |= c.Measure(c.Width) != c.Height; } if (grow) DoLayout(); }); }
 
         void NewCard(Item it)
@@ -476,8 +492,8 @@ namespace BrokenOpener
         {
             var j = opener.Current;
             zone.Show(j, opener.Waiting);
-            if (j != null) WinShell.Progress(Handle, Math.Max(0, j.Progress), j.Progress < 0 ? WinShell.Indeterminate : WinShell.Normal);
-            else if (wasBusy) WinShell.Progress(Handle, 0, WinShell.NoProgress);
+            if (j != null) WinShell.Progress(Plugin.Window(this), Math.Max(0, j.Progress), j.Progress < 0 ? WinShell.Indeterminate : WinShell.Normal);
+            else if (wasBusy) WinShell.Progress(Plugin.Window(this), 0, WinShell.NoProgress);
             wasBusy = j != null;
         }
 

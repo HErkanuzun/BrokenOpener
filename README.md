@@ -9,7 +9,7 @@ ISO ve benzeri disk kalıplarını sanal sürücüye takar, arşivleri açar, i�
 
 ![Broken Opener](docs/images/screenshot-tr.png)
 
-> 🧪 **Bu bir beta (0.1).** Temel işler çalışıyor ve sınandı, ama her türden gerçek dosyayla denenmedi. Açamadığı ya da yanlış açtığı bir dosya olursa [bildir](https://github.com/HErkanuzun/BrokenOpener/issues): dosyanın türünü ve programın yazdığı mesajı yaz. Eksikler [aşağıda](#10a-kadar).
+> 🧪 **Bu bir beta (0.2).** Temel işler çalışıyor ve sınandı, ama her türden gerçek dosyayla denenmedi. Açamadığı ya da yanlış açtığı bir dosya olursa [bildir](https://github.com/HErkanuzun/BrokenOpener/issues): dosyanın türünü ve programın yazdığı mesajı yaz. Eksikler [aşağıda](#10a-kadar).
 
 ## Ne yapar
 
@@ -54,8 +54,8 @@ Windows'ta bozuk ya da sorunlu bir şeyi bulup onunla yaşamanı sağlayan küç
 
 ## Kurulum
 
-1. [Sürümler sayfasından](https://github.com/HErkanuzun/BrokenOpener/releases) `BrokenOpener-0.1-Setup.exe`'yi indir ve çalıştır. Yönetici izni istemez.
-   [Broken Hub](https://github.com/HErkanuzun/BrokenHub) kuruluysa oradan tek tıkla da kurabilirsin (**Önizleme sürümleri** açık olmalı).
+1. [Sürümler sayfasından](https://github.com/HErkanuzun/BrokenOpener/releases) `BrokenOpener-0.2-Setup.exe`'yi indir ve çalıştır. Yönetici izni istemez.
+   [Broken Hub](https://github.com/HErkanuzun/BrokenHub) kuruluysa oradan tek tıkla da kurabilirsin (**Önizleme sürümleri** açık olmalı); Hub'ın içinde onun bir sayfası gibi açılır.
 2. Başlat menüsünden **Broken Opener**'ı aç.
 3. İstersen **Ayarlar**'dan ISO ve arşiv dosyalarına çift tıklayınca burada açılmasını seç. Kapatırsan dosyalar eski programına geri döner.
 
@@ -116,7 +116,7 @@ Ayarlar `%AppData%\BrokenOpener`, geçici dosyalar `%LocalAppData%\BrokenOpener`
 
 **Broken Opener** opens the downloads Windows can't. Drop a file on it: disc images are mounted as a virtual drive, archives are extracted, and the setup inside is found for you. Free, with no ads, accounts or extra drivers.
 
-> 🧪 **This is a beta (0.1).** The basics work and are tested, but not with every kind of real-world file. If something doesn't open, please [report it](https://github.com/HErkanuzun/BrokenOpener/issues) with the file type and the message shown.
+> 🧪 **This is a beta (0.2).** The basics work and are tested, but not with every kind of real-world file. If something doesn't open, please [report it](https://github.com/HErkanuzun/BrokenOpener/issues) with the file type and the message shown.
 
 **It opens:**
 
@@ -128,7 +128,7 @@ Ayarlar `%AppData%\BrokenOpener`, geçici dosyalar `%LocalAppData%\BrokenOpener`
 
 An archive that contains an ISO that contains a setup is handled in one go. **Look inside** lets you browse, search and open single files without extracting. Unsupported types get an explanation instead of an error code.
 
-**Install:** download `BrokenOpener-0.1-Setup.exe` from the [releases page](https://github.com/HErkanuzun/BrokenOpener/releases) (or use the portable ZIP and keep its `7zip` folder next to the program). The setup needs no administrator rights. You can also install it from [Broken Hub](https://github.com/HErkanuzun/BrokenHub) with *Preview versions* turned on. Under *Settings* you can make disc images and archives open here on double-click; turning it off gives them back to the previous program.
+**Install:** download `BrokenOpener-0.2-Setup.exe` from the [releases page](https://github.com/HErkanuzun/BrokenOpener/releases) (or use the portable ZIP and keep its `7zip` folder next to the program). The setup needs no administrator rights. You can also install it from [Broken Hub](https://github.com/HErkanuzun/BrokenHub) with *Preview versions* turned on, where it opens as a page of the Hub. Under *Settings* you can make disc images and archives open here on double-click; turning it off gives them back to the previous program.
 
 **How it works:** the virtual drive is Windows' own (`virtdisk`), so no driver and no administrator rights are needed. Formats Windows doesn't know are converted to a temporary ISO, which is deleted when you eject. Your original files are never changed. Archives use the official [7-Zip](https://www.7-zip.org).
 

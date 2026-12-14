@@ -66,9 +66,20 @@ namespace BrokenOpener
             }
         }
 
+        /// <summary>Başka pencerenin içine alınmış ana pencere (Plugin.cs); tek başına çalışırken null.</summary>
+        public static System.Windows.Forms.Form Embedded;
+
         /// <summary>Pencere zemininin bir parçasını çizer. origin: denetimin pencere içindeki yeri; r: denetimin koordinatlarında.</summary>
         public static void Backdrop(Graphics g, Size client, Point origin, Rectangle r)
         {
+            var host = Embedded == null ? null : Embedded.TopLevelControl;
+            if (host != null && host != Embedded && client == Embedded.ClientSize)
+            {
+                // Broken Hub'ın içinde: zemin onunkinin devamıdır, arada ek yeri görünmez
+                var at = host.PointToClient(Embedded.PointToScreen(Point.Empty));
+                origin.Offset(at);
+                client = host.ClientSize;
+            }
             if (client.Width < 1 || client.Height < 1) { using (var b = new SolidBrush(Bg)) g.FillRectangle(b, r); return; }
             Bitmap bmp;
             if (!cache.TryGetValue(client, out bmp))

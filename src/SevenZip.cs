@@ -41,7 +41,7 @@ namespace BrokenOpener
     {
         public static string Exe
         {
-            get { return System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "7zip", "7z.exe"); }
+            get { return System.IO.Path.Combine(Plugin.Dir, "7zip", "7z.exe"); }
         }
 
         public static bool Ready { get { return File.Exists(Exe) && File.Exists(System.IO.Path.ChangeExtension(Exe, ".dll")); } }

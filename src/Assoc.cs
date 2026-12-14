@@ -55,7 +55,7 @@ namespace BrokenOpener
         // Program kaydı: "Birlikte aç" menüsü ve Windows'un Varsayılan uygulamalar sayfası için
         static void Register()
         {
-            string exe = Application.ExecutablePath;
+            string exe = Plugin.Exe;
             foreach (var id in new[] { Disc, Archive })
             {
                 Set(Classes + id, "", id == Disc ? L.T("Disk kalıbı", "Disc image") : L.T("Arşiv", "Archive"));
@@ -108,7 +108,7 @@ namespace BrokenOpener
             {
                 if (!IsOn(Disc) && !IsOn(Archive)) return;
                 using (var k = Registry.CurrentUser.OpenSubKey(Classes + Disc + @"\shell\open\command"))
-                    if (k != null && ((k.GetValue("") as string) ?? "").IndexOf(Application.ExecutablePath, StringComparison.OrdinalIgnoreCase) >= 0) return;
+                    if (k != null && ((k.GetValue("") as string) ?? "").IndexOf(Plugin.Exe, StringComparison.OrdinalIgnoreCase) >= 0) return;
                 Register();
             }
             catch { }

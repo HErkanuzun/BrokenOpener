@@ -161,7 +161,7 @@ namespace BrokenOpener
             catch { }
             if (appIcon == null)
             {
-                try { appIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); }
+                try { appIcon = Icon.ExtractAssociatedIcon(Plugin.Exe); }
                 catch { appIcon = SystemIcons.Application; }
             }
             return appIcon;

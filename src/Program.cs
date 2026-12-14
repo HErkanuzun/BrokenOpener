@@ -10,12 +10,12 @@ namespace BrokenOpener
 {
     static class Program
     {
-        const string MutexName = "BrokenOpener_SingleInstance";
-        const string ShowEvent = "BrokenOpener_Show", ExitEvent = "BrokenOpener_Exit";
+        internal const string MutexName = "BrokenOpener_SingleInstance";
+        internal const string ShowEvent = "BrokenOpener_Show", ExitEvent = "BrokenOpener_Exit";
 
         [DllImport("user32.dll")] static extern bool AllowSetForegroundWindow(int pid);
 
-        static bool Signal(string name)
+        internal static bool Signal(string name)
         {
             try { using (var e = EventWaitHandle.OpenExisting(name)) return e.Set(); }
             catch { return false; }

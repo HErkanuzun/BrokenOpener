@@ -82,7 +82,7 @@ namespace BrokenOpener
         /// <summary>VHD/VHDX için: aynı işi UAC onayıyla açılan yardımcı kopya yapar.</summary>
         public static int Elevated(string verb, string path)
         {
-            var psi = new ProcessStartInfo(System.Windows.Forms.Application.ExecutablePath, verb + " \"" + path + "\"");
+            var psi = new ProcessStartInfo(Plugin.Exe, verb + " \"" + path + "\"");
             psi.UseShellExecute = true;
             psi.Verb = "runas";
             try

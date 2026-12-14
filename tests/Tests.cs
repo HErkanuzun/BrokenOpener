@@ -5,6 +5,13 @@ using System.Security.Cryptography;
 
 namespace BrokenOpener
 {
+    // Testlerde ana pencere yok: src/Plugin.cs yerine yalnızca exe yolu
+    static class Plugin
+    {
+        public static string Exe { get { return System.Windows.Forms.Application.ExecutablePath; } }
+        public static string Dir { get { return System.IO.Path.GetDirectoryName(Exe); } }
+    }
+
     /// <summary>
     /// Motor testleri (arayüzsüz). Kullanım: Tests.exe [disk örnekleri klasörü] [arşiv örnekleri klasörü] [çalışma klasörü]
     /// Örnekler tests\make-samples.py ile üretilir. Diskleri gerçekten takar, içindeki dosyayı okuyup karşılaştırır, sonra çıkarır.
