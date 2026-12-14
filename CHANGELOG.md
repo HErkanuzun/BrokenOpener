@@ -2,7 +2,7 @@
 
 All notable changes to Broken Opener. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.1] - Unreleased
+## [0.1] - 2026-12-14
 
 First public beta.
 
@@ -16,4 +16,5 @@ First public beta.
 - **Look inside**: browse and search an archive, open a single file, extract a selection.
 - **File types**: one-click association for disc images and archives for the current user; turning it off restores the previous program.
 - Explanations for files that can't be opened (`.torrent`, `.apk`, `.daa`, console images, unfinished downloads).
+- The setup installs for the current user and needs no administrator rights.
 - Turkish and English, the same design, installer and portable ZIP as the rest of the Broken family.

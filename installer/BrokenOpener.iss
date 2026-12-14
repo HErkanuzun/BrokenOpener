@@ -1,7 +1,7 @@
 ﻿; Broken Opener - kurulum paketi (Inno Setup 6)
 ; Derleme: paketle.bat  (ya da: ISCC.exe /DAppVersion=0.1 installer\BrokenOpener.iss, önce build.bat)
 ;
-; - Program normal kullanıcı olarak çalışır; kurulum Program Files'a yapıldığı için kurulum paketi yönetici izni ister.
+; - Yalnızca bu kullanıcı için kurulur (%LocalAppData%\Programs); yönetici izni istemez.
 ; - Program kuruluysa aynı yere üzerine kurar (güncelleme); çalışan kopya önce düzgünce kapatılır.
 ; - Windows "Uygulamalar" listesinde sürümüyle görünür. Kaldırırken ayarların da silinip silinmeyeceği sorulur.
 
@@ -30,7 +30,7 @@ DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 UsePreviousAppDir=yes
-PrivilegesRequired=admin
+PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
