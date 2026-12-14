@@ -5,9 +5,11 @@
 <p align="center"><b>İndirdiğin dosya açılmıyor mu? Buraya bırak.</b><br>
 ISO ve benzeri disk kalıplarını sanal sürücüye takar, arşivleri açar, içindeki kurulumu bulup önüne getirir. Ücretsiz; reklam, üyelik ve ek sürücü yazılımı yok.</p>
 
-<p align="center"><a href="#english">English</a> · <a href="https://github.com/HErkanuzun/BrokenOpener/releases/latest">İndir / Download</a> · <a href="CHANGELOG.md">Sürüm geçmişi</a></p>
+<p align="center"><a href="#english">English</a> · <a href="https://github.com/HErkanuzun/BrokenOpener/releases">İndir / Download</a> · <a href="CHANGELOG.md">Sürüm geçmişi</a></p>
 
 ![Broken Opener](docs/images/screenshot-tr.png)
+
+> 🧪 **Bu bir beta (0.1).** Temel işler çalışıyor ve sınandı, ama her türden gerçek dosyayla denenmedi. Açamadığı ya da yanlış açtığı bir dosya olursa [bildir](https://github.com/HErkanuzun/BrokenOpener/issues): dosyanın türünü ve programın yazdığı mesajı yaz. Eksikler [aşağıda](#10a-kadar).
 
 ## Ne yapar
 
@@ -47,12 +49,12 @@ Windows'ta bozuk ya da sorunlu bir şeyi bulup onunla yaşamanı sağlayan küç
 | [Broken Disk Resizer](https://github.com/HErkanuzun/BrokenDiskResizer) | Hard diskin bozuk sektörlerini bulur, sadece sağlam kısımları bölümler. |
 | [Broken Space Finder](https://github.com/HErkanuzun/BrokenSpaceFinder) | Diski neyin doldurduğunu bulur ve güvenle temizler. |
 | [Broken Microphone](https://github.com/HErkanuzun/BrokenMicrophone) | Telefonu ya da tableti bilgisayarın mikrofonu yapar. |
-| **Broken Opener** | Açılmayan indirmeleri açar, içindeki kurulumu bulur. |
+| **Broken Opener** | Açılmayan indirmeleri açar, içindeki kurulumu bulur. *(beta)* |
 | [Broken Hub](https://github.com/HErkanuzun/BrokenHub) | Bütün Broken araçlarını tek yerden kurar, günceller ve açar. |
 
 ## Kurulum
 
-1. [Son sürümden](https://github.com/HErkanuzun/BrokenOpener/releases/latest) `BrokenOpener-1.0-Setup.exe`'yi indir ve çalıştır.
+1. [Sürümler sayfasından](https://github.com/HErkanuzun/BrokenOpener/releases) `BrokenOpener-0.1-Setup.exe`'yi indir ve çalıştır.
 2. Başlat menüsünden **Broken Opener**'ı aç.
 3. İstersen **Ayarlar**'dan ISO ve arşiv dosyalarına çift tıklayınca burada açılmasını seç. Kapatırsan dosyalar eski programına geri döner.
 
@@ -79,6 +81,19 @@ Kurulum istemiyorsan `Portable.zip`'i aç, içindeki exe'yi çalıştır (yanın
 - Video oynatıcı içermez.
 - Windows 10 ve üstü, 64 bit gerekir.
 
+## 1.0'a kadar
+
+Sınanması gerekenler:
+
+- [ ] VHD/VHDX takma ve çıkarma (yönetici onayıyla)
+- [ ] Kurulum paketi: temiz kurulum, üstüne güncelleme, kaldırınca dosya türlerinin geri dönmesi
+- [ ] Gerçek CDI, B5T/B6T, PDI ve UltraISO'nun ürettiği ISZ dosyaları (şimdiye kadar örnek dosyalarla sınandı)
+- [ ] Windows 10, farklı ekran ölçekleri, birden fazla ekran
+- [ ] 50 GB'tan büyük ve çok parçalı setlerin çıkarılması, yer yetmeme durumu
+- [ ] Defender'ın tehdit bulduğu durum
+
+Eklenmesi düşünülenler: DAA desteği, klasörden ISO yapma, arşiv oluşturma, bitince "arşivi sil" önerisi, videolar için yerleşik oynatıcı.
+
 ## Kaynaktan derleme
 
 Ek bir araç gerekmez; Windows'un kendi .NET Framework 4 derleyicisi kullanılır.
@@ -90,7 +105,7 @@ Ek bir araç gerekmez; Windows'un kendi .NET Framework 4 derleyicisi kullanılı
 | `scripts\make-icon.ps1` | Logoyu ve simgeyi yeniden çizer |
 | `tests\run.sh` | Motor testleri: diskleri gerçekten takar, içindekini karşılaştırır, çıkarır |
 
-GitHub'a `v1.0` gibi bir etiket gönderildiğinde aynı paketler Actions ile derlenip sürüm olarak yayımlanır.
+GitHub'a `v0.1` gibi bir etiket gönderildiğinde aynı paketler Actions ile derlenip sürüm olarak yayımlanır.
 
 Ayarlar `%AppData%\BrokenOpener`, geçici dosyalar `%LocalAppData%\BrokenOpener` klasöründe tutulur.
 
@@ -99,6 +114,8 @@ Ayarlar `%AppData%\BrokenOpener`, geçici dosyalar `%LocalAppData%\BrokenOpener`
 ## English
 
 **Broken Opener** opens the downloads Windows can't. Drop a file on it: disc images are mounted as a virtual drive, archives are extracted, and the setup inside is found for you. Free, with no ads, accounts or extra drivers.
+
+> 🧪 **This is a beta (0.1).** The basics work and are tested, but not with every kind of real-world file. If something doesn't open, please [report it](https://github.com/HErkanuzun/BrokenOpener/issues) with the file type and the message shown.
 
 **It opens:**
 
@@ -110,13 +127,15 @@ Ayarlar `%AppData%\BrokenOpener`, geçici dosyalar `%LocalAppData%\BrokenOpener`
 
 An archive that contains an ISO that contains a setup is handled in one go. **Look inside** lets you browse, search and open single files without extracting. Unsupported types get an explanation instead of an error code.
 
-**Install:** download `BrokenOpener-1.0-Setup.exe` from the [latest release](https://github.com/HErkanuzun/BrokenOpener/releases/latest) (or use the portable ZIP and keep its `7zip` folder next to the program). Under *Settings* you can make disc images and archives open here on double-click; turning it off gives them back to the previous program.
+**Install:** download `BrokenOpener-0.1-Setup.exe` from the [releases page](https://github.com/HErkanuzun/BrokenOpener/releases) (or use the portable ZIP and keep its `7zip` folder next to the program). Under *Settings* you can make disc images and archives open here on double-click; turning it off gives them back to the previous program.
 
 **How it works:** the virtual drive is Windows' own (`virtdisk`), so no driver and no administrator rights are needed. Formats Windows doesn't know are converted to a temporary ISO, which is deleted when you eject. Your original files are never changed. Archives use the official [7-Zip](https://www.7-zip.org).
 
 **Safety:** pressing *Install* scans the setup with Windows Defender first. No scan catches everything: only run software you have the right to use, from a source you trust. See [SECURITY.md](SECURITY.md).
 
 **Limits:** DAA, UIF, MDX, ACE and encrypted ISZ are not supported. Copy protection on old game discs isn't emulated. No built-in video player. Needs 64-bit Windows 10 or later.
+
+**Before 1.0:** VHD/VHDX mounting, the installer (clean install, update, uninstall), real CDI/B5T/PDI and UltraISO files, Windows 10 and very large sets still need testing. Being considered: DAA support, making ISOs from folders, creating archives and a built-in video player.
 
 **Build:** `build.bat` downloads 7-Zip (pinned SHA-256) and builds the exe with the .NET Framework compiler that ships with Windows. `paketle.bat` also builds the installer, portable ZIP and checksums.
 

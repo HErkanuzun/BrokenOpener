@@ -3,7 +3,7 @@
 #   BrokenOpener-<sürüm>-Setup.exe     kurulum paketi (önerilen; varsa günceller, yoksa kurar)
 #   BrokenOpener-<sürüm>-Portable.zip  kurulumsuz kullanım: program, 7zip klasörü, okuma notu, lisans
 #   SHA256SUMS.txt                          dosyaların SHA-256 özetleri (indirilen dosyayı doğrulamak için)
-# Kullanım: powershell -ExecutionPolicy Bypass -File scripts\package.ps1 -Version 1.0 [-Iscc <ISCC.exe yolu>]
+# Kullanım: powershell -ExecutionPolicy Bypass -File scripts\package.ps1 -Version 0.1 [-Iscc <ISCC.exe yolu>]
 param(
     [Parameter(Mandatory = $true)][string]$Version,
     [string]$Iscc = ''
@@ -34,12 +34,12 @@ if ($Iscc -eq '') {
     $c = Get-Command ISCC.exe -ErrorAction SilentlyContinue
     if ($c) { $Iscc = $c.Source }
     else {
-        foreach ($p in "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") {
+        foreach ($p in "$env:ProgramFiles\Inno Setup 7\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 7\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") {
             if (Test-Path $p) { $Iscc = $p; break }
         }
     }
 }
-if ($Iscc -eq '' -or -not (Test-Path $Iscc)) { throw 'Inno Setup 6 (ISCC.exe) bulunamadı; -Iscc ile yolunu ver.' }
+if ($Iscc -eq '' -or -not (Test-Path $Iscc)) { throw 'Inno Setup (ISCC.exe) bulunamadı; -Iscc ile yolunu ver.' }
 & $Iscc /Q "/DAppVersion=$Version" (Join-Path $root 'installer\BrokenOpener.iss')
 if ($LASTEXITCODE -ne 0) { throw "Kurulum paketi derlenemedi ($LASTEXITCODE)." }
 

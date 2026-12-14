@@ -209,7 +209,7 @@ namespace BrokenOpener
 
         public AboutDialog() : base(500)
         {
-            Header(AppInfo.Name, L.T("Sürüm ", "Version ") + AppInfo.Version);
+            Header(AppInfo.Name, L.T("Sürüm ", "Version ") + AppInfo.Full);
             AddLabel(L.T("Disk kalıplarını, arşivleri ve sanal diskleri açar, içindeki kurulumu bulur. Ücretsiz, kayıtsız, reklamsız. Sanal sürücü için Windows'un kendi motorunu kullanır.",
                          "Opens disc images, archives and virtual disks, and finds the setup inside. Free, no sign-up, no ads. Uses Windows' own engine for virtual drives."), Font, Theme.Text, Pad, W - Pad * 2);
             Y += Theme.P(10);
@@ -284,7 +284,7 @@ namespace BrokenOpener
                         {
                             lblUpdate.ForeColor = Theme.Accent;
                             lblUpdate.Text = L.T("Yeni sürüm var: ", "A new version is available: ") + tag;
-                            newUrl = AppInfo.Repo + "/releases/latest";
+                            newUrl = AppInfo.Repo + "/releases/tag/" + tag;
                             btnUpdate.Text = L.T("İndirme sayfasını aç", "Open download page");
                         }
                         else lblUpdate.Text = L.T("En son sürümü kullanıyorsun.", "You're on the latest version.");
@@ -302,7 +302,7 @@ namespace BrokenOpener
         public static string LatestTag()
         {
             System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072;   // TLS 1.2
-            var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(AppInfo.Repo.Replace("https://github.com/", "https://api.github.com/repos/") + "/releases/latest");
+            var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(AppInfo.Repo.Replace("https://github.com/", "https://api.github.com/repos/") + (AppInfo.Channel == "stable" ? "/releases/latest" : "/releases?per_page=1"));      // "latest" ön sürümleri saymaz
             req.UserAgent = "BrokenOpener/" + AppInfo.Version;
             req.Accept = "application/vnd.github+json";
             req.Timeout = 10000;

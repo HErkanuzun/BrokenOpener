@@ -15,13 +15,13 @@ echo        Surum: %VER%
 
 echo [2/3] Inno Setup araniyor...
 set ISCC=
-for %%p in ("%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" "%ProgramFiles%\Inno Setup 6\ISCC.exe" "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe") do if exist %%p set ISCC=%%~p
+for %%p in ("%ProgramFiles%\Inno Setup 7\ISCC.exe" "%LOCALAPPDATA%\Programs\Inno Setup 7\ISCC.exe" "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" "%ProgramFiles%\Inno Setup 6\ISCC.exe" "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe") do if exist %%p set ISCC=%%~p
 if "%ISCC%"=="" (
-  echo        Inno Setup 6 kurulu degil. Kurulum paketi icin gerekli ^(ucretsiz, jrsoftware.org^).
+  echo        Inno Setup kurulu degil. Kurulum paketi icin gerekli ^(ucretsiz, jrsoftware.org^).
   choice /c EH /m "        winget ile simdi kurulsun mu? (E=Evet, H=Hayir)"
   if errorlevel 2 goto :noinno
   winget install --id JRSoftware.InnoSetup -e --accept-source-agreements --accept-package-agreements
-  for %%p in ("%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" "%ProgramFiles%\Inno Setup 6\ISCC.exe" "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe") do if exist %%p set ISCC=%%~p
+  for %%p in ("%ProgramFiles%\Inno Setup 7\ISCC.exe" "%LOCALAPPDATA%\Programs\Inno Setup 7\ISCC.exe" "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" "%ProgramFiles%\Inno Setup 6\ISCC.exe" "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe") do if exist %%p set ISCC=%%~p
 )
 if "%ISCC%"=="" goto :noinno
 

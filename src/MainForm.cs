@@ -45,7 +45,7 @@ namespace BrokenOpener
         {
             this.cfg = cfg;
             opener = new Opener(this, cfg);
-            Text = AppInfo.Name + " " + AppInfo.Version;
+            Text = AppInfo.Name + " " + AppInfo.Full;
             BackColor = Theme.Bg;
             ForeColor = Theme.Text;
             AutoScaleMode = AutoScaleMode.None;
@@ -82,9 +82,10 @@ namespace BrokenOpener
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
+            var left = Partial.Left();
             opener.Start();
             Assoc.RefreshPath();
-            var t = new Thread(delegate () { Cache.Clean(); Viewer.Clean(); });
+            var t = new Thread(delegate () { Partial.Clean(left); Cache.Clean(); Viewer.Clean(); });
             t.IsBackground = true;
             t.Start();
             SyncDrives();
@@ -95,12 +96,14 @@ namespace BrokenOpener
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (opener.Current != null && e.CloseReason == CloseReason.UserClosing)
+            if (opener.Current != null && e.CloseReason == CloseReason.UserClosing && !forced)
             {
                 if (!ConfirmDialog.Ask(this, L.T("İş sürüyor", "Still working"), L.T("Dosya daha açılıyor. Kapatırsan yarım kalan dosyalar silinir.", "A file is still being opened. If you close now, the partial files are removed."), null, L.T("Yine de kapat", "Close anyway"), true)) { e.Cancel = true; return; }
             }
             opener.CancelAll();
-            for (int i = 0; i < 50 && opener.Current != null; i++) { Application.DoEvents(); Thread.Sleep(100); }     // 7z kapansın, geçici klasör silinsin
+            // 7z kapansın, yarım klasör silinsin: disk yoğunsa sürebilir, pencere beklerken görünmesin (--exit en çok 30 sn bekler)
+            if (opener.Current != null) Opacity = 0;
+            for (int i = 0; i < 200 && opener.Current != null; i++) { Application.DoEvents(); Thread.Sleep(100); }
             var r = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
             cfg.Window = r.X + "," + r.Y + "," + r.Width + "," + r.Height + "," + (WindowState == FormWindowState.Maximized ? "1" : "0");
             cfg.Save();
@@ -114,7 +117,21 @@ namespace BrokenOpener
             return base.ProcessCmdKey(ref msg, key);
         }
 
-        public void RequestExit() { Close(); }
+        bool forced;
+        /// <summary>Kurulum paketi ya da Broken Hub güncellerken: soru sorulmaz, süren iş iptal edilip temizlenir.</summary>
+        public void RequestExit()
+        {
+            forced = true;
+            opener.CancelAll();
+            var open = new List<Form>();
+            foreach (Form f in Application.OpenForms) if (f != this) open.Add(f);
+            foreach (var f in open) { f.DialogResult = DialogResult.Cancel; if (!f.Modal) f.Close(); }
+            // Açık soru penceresi önce kapansın (BeginInvoke yetmez: aynı mesajda çalışır, pencere kapanmadan buraya girilir)
+            var later = new System.Windows.Forms.Timer();
+            later.Interval = 50;
+            later.Tick += delegate { later.Dispose(); Close(); };
+            later.Start();
+        }
 
         public void BringToFront2()
         {
@@ -216,7 +233,7 @@ namespace BrokenOpener
             btnAbout.Font = Font;
             btnAbout.Click += delegate { using (var a = new AboutDialog()) a.ShowDialog(this); };
             header.Logo = Theme.Logo();
-            header.Title = AppInfo.Name;
+            header.Title = AppInfo.Name + (AppInfo.Channel == "stable" ? "" : " " + AppInfo.Channel);
             header.Subtitle = L.T("İndirdiğin dosyayı açar, içindeki kurulumu bulur.", "Opens what you downloaded and finds the setup inside.");
             header.Font = Font;
             header.ClearActions();

@@ -2,9 +2,9 @@
 
 All notable changes to Broken Opener. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.0] - Unreleased
+## [0.1] - Unreleased
 
-First release.
+First public beta.
 
 ### Added
 - **Virtual drive** through Windows' own `virtdisk`: no extra driver, no administrator rights, works while a torrent app is still sharing the file. VHD/VHDX mount with a UAC prompt.

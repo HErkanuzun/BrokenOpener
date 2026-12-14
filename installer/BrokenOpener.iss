@@ -1,12 +1,12 @@
 ﻿; Broken Opener - kurulum paketi (Inno Setup 6)
-; Derleme: paketle.bat  (ya da: ISCC.exe /DAppVersion=1.0 installer\BrokenOpener.iss, önce build.bat)
+; Derleme: paketle.bat  (ya da: ISCC.exe /DAppVersion=0.1 installer\BrokenOpener.iss, önce build.bat)
 ;
 ; - Program normal kullanıcı olarak çalışır; kurulum Program Files'a yapıldığı için kurulum paketi yönetici izni ister.
 ; - Program kuruluysa aynı yere üzerine kurar (güncelleme); çalışan kopya önce düzgünce kapatılır.
 ; - Windows "Uygulamalar" listesinde sürümüyle görünür. Kaldırırken ayarların da silinip silinmeyeceği sorulur.
 
 #ifndef AppVersion
-  #define AppVersion "1.0"
+  #define AppVersion "0.1"
 #endif
 #define AppName "Broken Opener"
 #define AppExe "BrokenOpener.exe"

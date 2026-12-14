@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -177,6 +178,7 @@ namespace BrokenOpener
             bool stopped = false;
             using (var p = Process.Start(psi))
             {
+                Leash.Tie(p);
                 try
                 {
                     if (!string.IsNullOrEmpty(password))
@@ -236,6 +238,37 @@ namespace BrokenOpener
             }
             line(s);
         }
+    }
+
+    /// <summary>
+    /// Arka planda çalışan 7z'yi bu programa bağlar: program çökerse ya da zorla kapatılırsa Windows 7z'yi de sonlandırır.
+    /// Yoksa 7z tek başına çıkarmaya devam eder, yarım klasör silinemez.
+    /// </summary>
+    static class Leash
+    {
+        [StructLayout(LayoutKind.Sequential)]
+        struct LIMITS
+        {
+            public long ProcessTime, JobTime; public uint Flags; public UIntPtr MinSet, MaxSet; public uint ActiveProcesses; public UIntPtr Affinity; public uint Priority, Scheduling;
+            public ulong ReadOps, WriteOps, OtherOps, ReadBytes, WriteBytes, OtherBytes;
+            public UIntPtr ProcessMemory, JobMemory, PeakProcess, PeakJob;
+        }
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern IntPtr CreateJobObject(IntPtr sa, string name);
+        [DllImport("kernel32.dll")] static extern bool SetInformationJobObject(IntPtr job, int cls, ref LIMITS l, int size);
+        [DllImport("kernel32.dll")] static extern bool AssignProcessToJobObject(IntPtr job, IntPtr process);
+
+        // Tutamaç bilerek hiç kapatılmaz: Windows onu program bitince kapatır, bağ da o an işler
+        static readonly IntPtr job = Make();
+
+        static IntPtr Make()
+        {
+            IntPtr h = CreateJobObject(IntPtr.Zero, null);
+            var l = new LIMITS { Flags = 0x2000 };      // KILL_ON_JOB_CLOSE
+            if (h != IntPtr.Zero) SetInformationJobObject(h, 9, ref l, Marshal.SizeOf(typeof(LIMITS)));
+            return h;
+        }
+
+        public static void Tie(Process p) { try { if (job != IntPtr.Zero) AssignProcessToJobObject(job, p.Handle); } catch (InvalidOperationException) { } }
     }
 
     /// <summary>Girilen arşiv parolaları: yalnızca bu Windows hesabının açabileceği şekilde (DPAPI) saklanır, sonraki arşivlerde kendiliğinden denenir.</summary>

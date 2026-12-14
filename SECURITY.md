@@ -2,8 +2,8 @@
 
 ## Supported versions · Desteklenen sürümler
 
-Only the [latest release](https://github.com/HErkanuzun/BrokenOpener/releases/latest) receives fixes.
-Düzeltmeler yalnızca [son sürüme](https://github.com/HErkanuzun/BrokenOpener/releases/latest) gelir.
+Only the [latest release](https://github.com/HErkanuzun/BrokenOpener/releases) receives fixes.
+Düzeltmeler yalnızca [son sürüme](https://github.com/HErkanuzun/BrokenOpener/releases) gelir.
 
 ## Reporting a vulnerability · Güvenlik açığı bildirme
 
@@ -35,7 +35,7 @@ Windows "Uygulamalar"dan kaldırınca dosya türleri eski programlarına döner,
 Release files are built from this repository by GitHub Actions. Each release includes `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\BrokenOpener-1.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\BrokenOpener-0.1-Setup.exe -Algorithm SHA256
 ```
 
 <a id="code-signing-policy"></a>

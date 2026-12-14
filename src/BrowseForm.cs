@@ -315,8 +315,7 @@ namespace BrokenOpener
             string last = null;
             Work(L.T("Çıkarılıyor…", "Extracting…"), delegate
             {
-                string tmp = Path.Combine(to, "~bo" + Guid.NewGuid().ToString("N").Substring(0, 6));
-                Directory.CreateDirectory(tmp);
+                string tmp = Partial.New(to);
                 try
                 {
                     var r = SevenZip.Extract(path, tmp, pw, only, false, delegate (double p, string f) { progress = p; }, delegate { return cancel; });
@@ -330,7 +329,7 @@ namespace BrokenOpener
                         else if (Directory.Exists(from)) { last = Opener.Unique(Path.Combine(to, n.Name)); Directory.Move(from, last); }
                     }
                 }
-                finally { try { Directory.Delete(tmp, true); } catch { } }
+                finally { Partial.Delete(tmp); }
             }, delegate (Exception ex)
             {
                 if (ex is OperationCanceledException) return;

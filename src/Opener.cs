@@ -462,9 +462,7 @@ namespace BrokenOpener
             Check(j, list, path);
             Room(j, parent, list.Total);
 
-            string tmp;
-            do tmp = Path.Combine(parent, "~bo" + Guid.NewGuid().ToString("N").Substring(0, 6)); while (Directory.Exists(tmp));
-            Directory.CreateDirectory(tmp);
+            string tmp = Partial.New(parent);
             try
             {
                 string s = string.Format(L.T("{0} çıkarılıyor…", "Extracting {0}…"), name);
@@ -474,7 +472,7 @@ namespace BrokenOpener
                 Step(j, L.T("Yerleştiriliyor…", "Finishing…"), -1);
                 return Place(tmp, parent, path, nested);
             }
-            finally { Scrap(tmp); }
+            finally { Partial.Delete(tmp); }
         }
 
         // Geçici klasörden asıl yerine: tek klasör çıktıysa o klasör, değilse arşivin adıyla yeni klasör
@@ -717,6 +715,49 @@ namespace BrokenOpener
             }
             catch { }
         }
+    }
+
+    /// <summary>
+    /// Çıkarma sürerken kullanılan "~bo…" klasörleri. Adları %LocalAppData%\BrokenOpener\partial.txt'ye yazılır;
+    /// elektrik kesilir ya da program zorla kapatılırsa yarım kalanlar sonraki açılışta silinir.
+    /// </summary>
+    static class Partial
+    {
+        static readonly object gate = new object();
+        static string ListPath { get { return Path.Combine(Settings.LocalFolder, "partial.txt"); } }
+        static List<string> Read() { return new List<string>(File.Exists(ListPath) ? File.ReadAllLines(ListPath) : new string[0]); }
+
+        public static string New(string parent)
+        {
+            string d;
+            do d = Path.Combine(Path.GetFullPath(parent), "~bo" + Guid.NewGuid().ToString("N").Substring(0, 6)); while (Directory.Exists(d));
+            lock (gate)
+            {
+                Directory.CreateDirectory(Settings.LocalFolder);
+                var l = Read();
+                l.Add(d);
+                File.WriteAllLines(ListPath, l.ToArray());
+            }
+            Directory.CreateDirectory(d);
+            return d;
+        }
+
+        public static void Delete(string d)
+        {
+            // virüs tarayıcısı yeni dosyaları kısa süre açık tutabilir
+            for (int i = 0; i < 10 && Directory.Exists(d); i++)
+                try { Directory.Delete(d, true); } catch { Thread.Sleep(200); }
+            if (Directory.Exists(d)) return;        // listede kalsın, sonraki açılışta yine denenir
+            try { lock (gate) { var l = Read(); l.Remove(d); if (l.Count == 0) File.Delete(ListPath); else File.WriteAllLines(ListPath, l.ToArray()); } } catch { }
+        }
+
+        /// <summary>Program açılırken, yeni iş başlamadan önceki listeyle çağrılır.</summary>
+        public static void Clean(List<string> old)
+        {
+            foreach (var d in old) if (System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(d), "^~bo[0-9a-f]{6}$")) Delete(d);
+        }
+
+        public static List<string> Left() { try { lock (gate) return Read(); } catch { return new List<string>(); } }
     }
 
     /// <summary>Daha önce çıkarılan arşivler: %AppData%\BrokenOpener\extracted.txt (arşiv, klasör).</summary>
