@@ -2,7 +2,7 @@
 
 All notable changes to Broken Opener. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.2] - Unreleased
+## [0.2] - 2026-12-14
 
 ### Added
 - Opens inside Broken Hub 1.4 as a page of its window. It still works on its own as before; files double-clicked in Explorer go to whichever is open.
